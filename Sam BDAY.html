@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A card for Sam</title>
+<meta name="claude:search" content="An interactive birthday card set in the meadow below the Flatirons outside Boulder, Colorado. The visitor clicks boulders, logs, boots and other objects to find a hidden card, with guitar music, elk bugles and hawks overhead. An illustrated hidden-object game and digital greeting card.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@500;800&family=Overpass:wght@500;800&display=swap">
+<style>
+/* One fixed palette: early sun on red sandstone, gold grass, trail-sign brown */
+:root{--brown:#4a2a1c;--cream:#fff3d9;--rock:#b9533c;--ink:#33201a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color-scheme:light;background:#c98f3c;color:var(--ink);font:500 17px/1.5 "National Park",Overpass,"Trebuchet MS",sans-serif;overflow:hidden}
+h1,h2{font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;font-weight:800;min-height:46px;padding:8px 22px;border:0;border-radius:8px;background:var(--rock);color:#fff;cursor:pointer}
+button:hover{background:#9f422e}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px var(--brown)}
+</style>
+</head>
+<body>
+<style>
+#pan{position:absolute;inset:0;overflow:auto hidden;scrollbar-width:none}
+#pan::-webkit-scrollbar{display:none}
+#scene{display:block;height:100%;min-width:100%;aspect-ratio:16/9;user-select:none;-webkit-user-select:none}
+.spot,.wild{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.lid{transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-box:fill-box;transform-origin:var(--o,50% 100%)}
+.spot:not(.open):hover .lid{transform:rotate(-2.5deg)}
+.open .lid{transform:var(--m)}
+.find{opacity:0;transform:translateY(24px) scale(.5);transition:transform .6s .15s cubic-bezier(.3,1.5,.5,1),opacity .2s .15s}
+.open .find{opacity:1;transform:none}
+.spot:focus-visible .hit,.wild:focus-visible .hit{stroke:#fff;stroke-width:5;stroke-dasharray:12 8}
+.sway{animation:sway 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sway{from{transform:skewX(-2deg)}to{transform:skewX(3deg)}}
+#elkhead{transition:transform .8s;transform-origin:-46px -56px}
+#elkhead.call{transform:rotate(16deg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<div id="pan">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="group" aria-label="A gold meadow below the Flatirons, with things to look under">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5fa3cf"/><stop offset=".42" stop-color="#b9d8dc"/><stop offset=".68" stop-color="#fbdcae"/></linearGradient>
+<linearGradient id="slab" x2=".35" y2="1"><stop stop-color="#f0a071"/><stop offset=".55" stop-color="#cf6d50"/><stop offset="1" stop-color="#a84c3c"/></linearGradient>
+<linearGradient id="mt" x2="0" y2="1"><stop stop-color="#6f8d86"/><stop offset="1" stop-color="#3f6552"/></linearGradient>
+<linearGradient id="m1" x2="0" y2="1"><stop stop-color="#e6bd62"/><stop offset="1" stop-color="#cd9a42"/></linearGradient>
+<linearGradient id="m2" x2="0" y2="1"><stop stop-color="#efc466"/><stop offset="1" stop-color="#c98f3c"/></linearGradient>
+<linearGradient id="grey" x1="0" x2="1" y2="1"><stop stop-color="#d9b8a0"/><stop offset="1" stop-color="#8d6a5e"/></linearGradient>
+</defs>
+<g id="far">
+<rect width="1600" height="900" fill="url(#sky)"/>
+<g fill="#fff3dc" opacity=".8"><path d="M120 210q50-34 104-12q40-36 92-4q50-10 74 18q-130 12-270-2z"/><path d="M1190 150q44-30 96-8q50-26 90 8q44-6 60 14q-120 10-246-14z"/><path d="M700 118q40-20 84-6q40-14 74 10q-80 10-158-4z"/></g>
+<path fill="#9fbcc0" d="M0 430C140 350 220 330 330 300S520 330 640 320S900 230 1040 270S1330 350 1600 300V620H0z"/>
+<path fill="url(#mt)" d="M0 480C120 420 190 360 300 330C390 300 440 250 540 232C640 214 700 170 800 178C920 188 960 226 1060 250C1160 270 1230 330 1330 372C1430 412 1520 420 1600 452V640H0z"/>
+<g id="slabs"></g>
+<g id="forest"></g>
+</g>
+<path fill="#b9a14d" d="M0 566C200 530 420 578 640 566S1100 540 1600 572V900H0z"/>
+<path fill="url(#m1)" d="M0 610C260 560 460 620 760 606S1280 572 1600 604V900H0z"/>
+<g id="midtrees"></g>
+<path fill="#f4dcae" d="M742 604C800 624 900 630 880 654S660 690 664 728S860 790 760 900H540C640 800 560 770 566 728S800 664 800 648S740 624 726 604z"/>
+<path fill="#d8b074" d="M880 654C858 690 676 696 664 728C690 706 890 690 880 654z"/>
+<g id="elk" class="wild" role="button" tabindex="0" aria-label="Bull elk" transform="translate(1330 660) scale(1.05)">
+<ellipse cx="4" cy="1" rx="74" ry="6" fill="#8b6428" opacity=".45"/>
+<g stroke="#3f281c" stroke-width="8" stroke-linecap="round" fill="none"><path d="M-40-36L-42-2M-24-34L-25-2M36-38L42-20L36-2M50-40L56-20L52-2"/></g>
+<path fill="#c1905a" d="M-56-68C-30-78 16-72 46-76C66-74 68-50 58-36C30-24-24-26-48-32C-64-40-68-60-56-68z"/>
+<path fill="#96683f" d="M-52-34C-20-42 30-40 60-46C60-40 58-36 58-36C30-24-24-26-48-32z"/>
+<path fill="#f0dcb4" d="M46-76C66-74 68-50 60-42C52-52 48-64 46-76z"/>
+<g id="elkhead">
+<g fill="none" stroke="#ead3a4" stroke-width="4.5" stroke-linecap="round"><path d="M-80-116C-84-146-56-160-30-184M-81-130C-94-134-102-142-104-152M-76-142C-90-150-94-160-94-170M-62-156C-72-168-72-178-70-188M-46-170C-50-182-48-190-44-198"/><path stroke="#b99a68" stroke-width="4" d="M-74-116C-66-136-40-144-14-160M-58-138C-60-150-56-158-52-164M-38-148C-36-158-32-164-26-170"/></g>
+<path fill="#4a2f20" d="M-36-72C-50-86-62-98-68-116C-76-122-88-120-94-114L-120-108C-126-104-124-96-116-95L-92-96C-88-80-76-52-58-38C-44-40-36-56-36-72z"/>
+<path fill="#6d4830" d="M-70-114l16-10l-4 14z"/><circle cx="-92" cy="-109" r="2.4" fill="#120b07"/><path d="M-121-101l16 1" stroke="#1d110b" stroke-width="2"/>
+</g><rect class="hit" x="-130" y="-205" width="215" height="215" rx="20" fill="transparent"/>
+</g>
+<path fill="url(#m2)" d="M0 706C240 660 420 700 566 722C570 760 640 800 540 900H0zM664 726C900 690 1200 668 1600 690V900H760C850 790 660 770 664 726z"/>
+<g id="tufts"></g>
+<g id="spots"></g>
+<g id="front"></g>
+<g id="hawk" class="wild" role="button" tabindex="0" aria-label="Red-tailed hawk"><g>
+<path fill="#c4522f" d="M-13 20L0 12L13 20L17 44Q0 52-17 44z"/>
+<path fill="#5b3b26" d="M0-14C30-30 66-26 102-6L96 2L104 8L92 9L96 18L82 14C56 10 30 16 10 18L-10 18C-30 16-56 10-82 14L-96 18L-92 9L-104 8L-96 2L-102-6C-66-26-30-30 0-14z"/>
+<path fill="#f0d8b0" d="M0-8C28-20 60-18 84-4C56 0 30 6 8 14H-8C-30 6-56 0-84-4C-60-18-28-20 0-8z"/>
+<path fill="#5b3b26" d="M-9-14Q0-36 9-14Q8 0 0 2Q-8 0-9-14z"/><path fill="#e9b13b" d="M-3-27L0-34L3-27z"/>
+<rect class="hit" x="-105" y="-40" width="210" height="95" rx="20" fill="transparent"/></g></g>
+<g id="eagle" pointer-events="none"><path fill="#3b271c" d="M0-12C30-34 74-32 118-14L110-6L118 0L106 2L108 10L92 6C60 0 34 10 12 18L14 42Q0 48-14 42L-12 18C-34 10-60 0-92 6L-108 10L-106 2L-118 0L-110-6L-118-14C-74-32-30-34 0-12z"/><path fill="#c98a3a" d="M-8-14Q0-40 8-14z"/></g>
+</svg>
+</div>
+
+<style>
+.hud{position:fixed;display:flex;align-items:center;gap:12px;z-index:2}
+#top{top:14px;right:16px}
+#top button{background:var(--brown);padding:8px 16px}
+#say{left:50%;top:16px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--brown);color:var(--cream);border-radius:10px;padding:10px 20px;pointer-events:none;box-shadow:0 0 0 3px var(--cream) inset,0 4px 0 #0003;text-align:center;font-size:18px;line-height:1.3}
+#say:empty{display:none}
+@media(max-width:820px){#say{top:74px}}
+.veil{position:fixed;inset:0;display:grid;place-items:center;padding:16px;z-index:5;overflow:auto;background:#33201a55}
+.veil[hidden]{display:none}
+.board{width:min(460px,100%);background:var(--brown);color:var(--cream);border-radius:14px;padding:34px 30px 30px;text-align:center;box-shadow:0 0 0 5px var(--cream) inset,0 14px 0 #2a150d66}
+.board h1{font-size:clamp(34px,7vw,46px)}
+.board p{margin:14px 0 22px}
+</style>
+<div class="hud" id="top"><button id="mute" type="button" aria-pressed="false" hidden>Sound off</button></div>
+<div class="hud" id="say" role="status"></div>
+<div class="veil" id="intro"><div class="board">
+<h1>A Gift for You Sam</h1>
+<p>Click around until you turn it up. Best with the sound on.</p>
+<button id="go" type="button">Start looking</button>
+</div></div>
+
+<style>
+.card{width:min(600px,100%);background:#fff8e8;border-radius:12px;overflow:hidden;box-shadow:0 24px 60px #2a150d99;text-align:center;animation:rise .8s cubic-bezier(.2,1.2,.4,1)}
+@keyframes rise{from{transform:translateY(60px) rotate(-5deg) scale(.7);opacity:0}}
+.card svg{display:block;width:100%;height:auto}
+.card div{padding:24px clamp(18px,5vw,44px) 30px}
+.card h2{font-size:clamp(36px,8vw,52px);color:#9f3f2b}
+.card h2:focus{outline:none}
+.card p{margin:14px auto 0;max-width:42ch}
+.card .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:22px 0 0}
+.card .btns button+button{background:none;color:var(--brown);box-shadow:0 0 0 2px var(--brown) inset}
+.leaf{position:fixed;top:-40px;z-index:6;width:24px;height:24px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.leaf{display:none}}
+</style>
+<div class="veil" id="found" role="dialog" aria-modal="true" aria-labelledby="hb" hidden><div class="card">
+<svg viewBox="330 150 960 400" aria-hidden="true"><use href="#far"/></svg>
+<div>
+<h2 id="hb" tabindex="-1">Happy Birthday, Sam!</h2>
+<!-- Edit the message here -->
+<p>You found it, <span id="where"></span>. It only took <span id="n"></span> tries.</p>
+<p>Your REI gift card is already waiting in your email. Put it toward something that gets you up a trail like this one.</p>
+<p><strong>With all our love</strong></p>
+<div class="btns"><button id="stay" type="button">Stay in the meadow</button><button id="again" type="button">Hide it again</button></div>
+</div></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let seed=7; const R=(a=0,b=1)=>{seed=(seed*16807)%2147483647;return a+(b-a)*seed/2147483647};
+
+/* ---------- scenery ---------- */
+// Each Flatiron: outline, shaded north side, cracks
+const slabs=[
+ ['M352 560L396 452L420 404L446 380L462 398L492 456L520 560z','M446 380L462 398L492 456L520 560H486L462 470z'],
+ ['M500 570L548 420L574 350L590 336L606 306L628 330L664 420L700 570z','M606 306L628 330L664 420L700 570H658L634 430z'],
+ ['M672 580L726 400L752 306L772 280L788 236L806 226L826 262L852 330L884 430L920 580z','M806 226L826 262L852 330L884 430L920 580H868L842 420z'],
+ ['M888 580L934 420L958 340L976 326L990 292L1012 300L1040 370L1072 470L1096 580z','M990 292L1012 300L1040 370L1072 470L1096 580H1052L1026 440z'],
+ ['M1072 580L1106 470L1128 400L1146 392L1158 362L1180 372L1194 356L1216 400L1250 490L1276 580z','M1194 356L1216 400L1250 490L1276 580H1234L1212 480z']];
+$('slabs').innerHTML=slabs.map(([a,b],i)=>{const [x,y]=a.match(/[\d.]+/g).map(Number);let c='';
+ for(let k=0;k<6;k++){const x0=x+34+k*20,h=R(60,150);c+=`M${x0} ${y-10}l${h*.3} ${-h}l${R(2,8)} ${-R(10,30)}`}
+ return `<clipPath id="c${i}"><path d="${a}"/></clipPath><path d="${a}" fill="url(#slab)"/><path d="${b}" fill="#8a3d38"/><g clip-path="url(#c${i})" fill="none"><path d="${c}" stroke="#8a3d38" stroke-width="2.5" opacity=".55"/><path d="${a}" stroke="#ffd0a0" stroke-width="5" stroke-dasharray="${i==2?330:240} 2000"/></g>`}).join('');
+const fir=(x,y,h,f)=>{const w=h*.24;return `<path fill="${f}" d="M${x} ${y-h}l${w*.5} ${h*.36}h${-w*.18}l${w*.42} ${h*.32}h${-w*.2}l${w*.46} ${h*.32}h${-w*2}l${w*.46} ${-h*.32}h${-w*.2}l${w*.42} ${-h*.32}h${-w*.18}z"/>`};
+let f=''; for(let i=0;i<150;i++){const x=i*10.8+R(-6,6),d=Math.abs(x-800)/800;f+=fir(x,R(556,578)-d*20,R(38,84),['#4b7458','#3c6650','#58805a'][i%3])}
+for(let i=0;i<110;i++)f+=fir(i*14.8+R(-7,7),R(588,606),R(44,92),['#2f5743','#264c3d','#386149'][i%3]);
+$('forest').innerHTML='<path fill="#2f5743" d="M0 556H1600V612H0z"/>'+f;
+let m=''; for(const [x,y,h] of [[60,640,120],[104,650,150],[250,640,96],[1130,618,86],[1168,622,110],[1500,640,140],[1548,650,170],[1590,646,130],[930,622,70]])m+=`<ellipse cx="${x+16}" cy="${y}" rx="${h*.34}" ry="5" fill="#8b6428" opacity=".4"/>`+fir(x,y,h,'#2c5440')+`<path fill="#477354" d="M${x} ${y-h}l${-h*.12} ${h*.36}h${h*.04}l${-h*.1} ${h*.32}h${h*.05}l${-h*.11} ${h*.32}h${h*.16}z"/>`;
+$('midtrees').innerHTML=m;
+const tuft=(x,y,s,c)=>{let d='';for(let k=-3;k<4;k++)d+=`M${x+k*3*s} ${y}q${k*2*s} ${-14*s} ${k*6*s+R(-3,3)} ${-R(20,36)*s}`;return `<path d="${d}" stroke="${c}" stroke-width="${2.4*s}" fill="none" stroke-linecap="round"/>`};
+let t=''; for(let i=0;i<120;i++){const x=R(0,1600),y=R(715,890);if(Math.abs(x-640)<120)continue;t+=tuft(x,y,.35+(y-700)/330,['#b67d2e','#f7dc8e','#a86f28'][i%3])}
+$('tufts').innerHTML=t;
+let g=''; for(let i=0;i<64;i++){const x=i*26+R(-10,10);g+=`<g class="sway" style="animation-delay:${-R(0,5)}s">${tuft(x,912,R(1,1.5),['#9a6322','#f2cf78','#c58a35'][i%3])}</g>`}
+$('front').innerHTML=`<g pointer-events="none">${g}</g>`;
+
+/* ---------- hiding places: art, how the lid moves, what's there ---------- */
+const eye=(x,y,r=2.6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#1b110c"/><circle cx="${x-.8}" cy="${y-.9}" r="${r*.35}" fill="#fff"/>`;
+const needles=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path fill="#28503d" d="M-74 14Q-80-12-50-16Q-40-42-8-36Q22-50 44-24Q78-22 72 8Q60 28 30 20Q0 36-26 22Q-58 32-74 14z"/><path fill="#4d7d56" d="M-70 4Q-70-14-48-14Q-38-38-8-32Q14-42 32-26Q8-24-4-8Q-34-14-46 4Q-58 0-70 4z"/></g>`;
+const S=[
+{n:'Ponderosa pine',at:'behind the ponderosa',x:140,y:770,box:[-95,-440,190,445],fx:58,fy:-30,m:'translate(-14px,0) rotate(-5deg)',o:'50% 100%',say:'An Abert’s squirrel, annoyed. No card.',
+ art:`<path fill="#7d4327" d="M-22 4L-13-400H13L24 4Q0 12-22 4z"/><path fill="#b9693b" d="M-22 4L-13-400H-3L-6 6z"/><path d="M-10-60v-60M4-30v-70M-6-180v-50M8-150v-40" stroke="#5c2f1c" stroke-width="3"/><path d="M8-250L50-276M-8-210L-48-240" stroke="#7d4327" stroke-width="9"/>`+needles(50,-270,.8)+needles(-50,-240,.85)+needles(24,-330,.95)+needles(-30,-350,.95)+needles(4,-410,.8),
+ find:`<path fill="#5d5b60" d="M16 30Q50 30 44-10Q40-34 22-30Q32-10 12 10z"/><path fill="#7a777c" d="M-14 32Q-20 0 0-6Q22 0 18 32z"/><path fill="#f4ead9" d="M-10 32Q-12 10-2 6Q4 18 2 32z"/><ellipse cx="-6" cy="-12" rx="14" ry="12" fill="#7a777c"/><path fill="#48464b" d="M-14-18l-4-22l11 17zM0-20l5-22l5 24z"/>${eye(-10,-14)}<circle cx="-19" cy="-9" r="2" fill="#1b110c"/>`},
+{n:'Trail sign',at:'behind the trail sign',x:425,y:735,box:[-90,-190,180,195],fx:0,fy:-168,m:'rotate(14deg)',o:'50% 60%',say:'A mountain bluebird. It hasn’t seen your card.',
+ back:`<path fill="#5a3421" d="M-9 4V-170h18V4z"/><path fill="#84543a" d="M-9 4V-170h6V4z"/>`,
+ art:`<path fill="#6b3d26" d="M-82-154H64l22 24l-22 24H-82z"/><path fill="#8c5637" d="M-82-154H64l5 5H-82z"/><text x="-6" y="-122" text-anchor="middle" font-family="National Park,Overpass,sans-serif" font-weight="800" font-size="24" fill="#fff3d9">Flatirons</text><path fill="#6b3d26" d="M82-98H-52l-20 20l20 20H82z"/><text x="10" y="-70" text-anchor="middle" font-family="National Park,Overpass,sans-serif" font-weight="800" font-size="20" fill="#fff3d9">Keep looking</text>`,
+ find:`<path fill="#2f6fb5" d="M12 0L48 14L20 12z"/><path fill="#4a96dc" d="M-22-8Q-20-28-4-26Q18-22 24 4Q8 18-8 10Q-20 4-22-8z"/><path fill="#d9ecf8" d="M-20-4Q-12 14 6 12Q-4 0-20-4z"/><path fill="#2f6fb5" d="M0-10Q22-4 34 10Q10 10 0-10z"/><path fill="#33302e" d="M-21-14l-12 4l12 3z"/>${eye(-13,-15)}`},
+{n:'Cairn',at:'inside the cairn',x:985,y:722,box:[-55,-120,110,125],fx:-2,fy:-26,m:'translate(52px,26px) rotate(62deg)',o:'50% 100%',say:'Ladybugs, having a meeting. No card.',
+ back:`<path fill="url(#grey)" d="M-48 2Q-54-22-20-24Q30-28 48-10Q54 6 20 6z"/>`,
+ art:`<path fill="#a5786a" d="M-36-22Q-38-44-6-44Q34-46 36-28Q30-18 0-18z"/><path fill="#cfa58d" d="M-28-42Q-26-64 4-62Q28-62 26-46Q10-38-28-42z"/><path fill="#96685c" d="M-18-60Q-16-80 6-78Q22-74 18-60z"/><path fill="#d9b8a0" d="M-10-77Q-6-94 6-92Q14-86 10-76z"/>`,
+ find:[[-22,0],[2,-10],[22,2],[-4,8]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="10" fill="#d93a24"/><path d="M0-10V10" stroke="#1b110c" stroke-width="2"/><path fill="#1b110c" d="M-6-8Q0-18 6-8z"/><g fill="#1b110c"><circle cx="-5" cy="-1" r="2"/><circle cx="5" cy="-1" r="2"/><circle cx="-4" cy="5" r="1.6"/><circle cx="4" cy="5" r="1.6"/></g></g>`).join('')},
+{n:'Hollow stump',at:'in the hollow stump',x:1215,y:770,box:[-70,-125,140,130],fx:0,fy:-104,m:'translate(66px,8px) rotate(48deg)',o:'100% 100%',say:'You woke a pygmy owl. Apologize and move on.',
+ back:`<path fill="#7b4d31" d="M-58 6Q-46-20-46-84H46Q46-20 62 6Q0 18-58 6z"/><path fill="#a76f47" d="M-58 6Q-46-20-46-84H-16Q-18-20-24 11z"/><path d="M4-60Q0-20 6 6M26-70Q24-30 32 0" stroke="#54311d" stroke-width="4" fill="none"/><ellipse cy="-84" rx="46" ry="13" fill="#2e1a10"/>`,
+ art:`<ellipse cy="-86" rx="50" ry="15" fill="#8f5d3a"/><ellipse cy="-92" rx="50" ry="15" fill="#e2b77f"/><ellipse cy="-92" rx="32" ry="9" fill="none" stroke="#b58150" stroke-width="3"/><ellipse cy="-92" rx="15" ry="4" fill="none" stroke="#b58150" stroke-width="3"/>`,
+ find:`<path fill="#8a5f41" d="M-26 24Q-32-30 0-32Q32-30 26 24z"/><path fill="#f3e3c8" d="M-14 24Q-16 0 0-2Q16 0 14 24z"/><path d="M-6 6v14M6 6v14M0 10v12" stroke="#8a5f41" stroke-width="3"/><g><circle cx="-10" cy="-13" r="9" fill="#ffd34d"/><circle cx="10" cy="-13" r="9" fill="#ffd34d"/>${eye(-10,-13,4.6)}${eye(10,-13,4.6)}</g><path fill="#4a3324" d="M-21-22L-2-17L-18-15zM21-22L2-17L18-15z"/><path fill="#d9982f" d="M-4-8h8L0 1z"/>`},
+{n:'Backpack',at:'in the backpack',x:845,y:792,box:[-62,-138,124,143],fx:0,fy:-106,m:'translate(-6px,-10px) rotate(-68deg)',o:'0% 100%',say:'A trail map and half a granola bar. No card.',
+ back:`<path d="M-46-20Q-66-60-40-92M46-20Q66-60 40-92" stroke="#1f4a56" stroke-width="10" fill="none"/><path fill="#2a6f80" d="M-46 4Q-56-80-36-98H36Q56-80 46 4Q0 12-46 4z"/><path fill="#3f8fa0" d="M-46 4Q-56-80-36-98H-18Q-34-60-26 7z"/><rect x="-30" y="-48" width="62" height="42" rx="9" fill="#1f4a56"/><path d="M-22-34H24" stroke="#f2b23c" stroke-width="4"/>`,
+ art:`<path fill="#e5852f" d="M-44-78Q-46-122 0-124Q46-122 44-78Q0-66-44-78z"/><path fill="#f5a552" d="M-44-78Q-46-122 0-124Q-26-110-24-74z"/><rect x="-6" y="-82" width="12" height="22" rx="3" fill="#33201a"/><path d="M-12-123q12-18 24 0" stroke="#33201a" stroke-width="5" fill="none"/>`,
+ find:`<path fill="#fff3d9" d="M-34-30l22 8l22-10l20 8V28H-34z"/><path fill="#e6d3a6" d="M-12-22l22-10V28h-22z"/><path d="M-26-10Q-10 6 4-10T24-6" stroke="#b9533c" stroke-width="3" stroke-dasharray="6 4" fill="none"/><path d="M-28 6q14-10 26 0t28-4" stroke="#6b9a72" stroke-width="3" fill="none"/>`},
+{n:'Boulder',at:'under the boulder',x:600,y:845,box:[-110,-125,220,132],fx:-34,fy:-14,m:'translate(48px,-14px) rotate(30deg)',o:'100% 100%',say:'A garter snake. Harmless, but not a card.',
+ back:`<ellipse cx="0" cy="2" rx="100" ry="13" fill="#7a5226"/>`,
+ art:`<path fill="url(#grey)" d="M-98 6Q-112-40-70-80Q-40-116 16-108Q74-104 92-54Q112-10 92 6Q0 16-98 6z"/><path fill="#efd3ba" d="M-70-80Q-40-116 16-108Q-4-88-44-76Q-70-62-88-36Q-88-60-70-80z"/><path d="M20-92L40-50L30-16M40-50L74-34" stroke="#75544b" stroke-width="3.5" fill="none"/><g fill="#a8a24a"><circle cx="-34" cy="-40" r="9"/><circle cx="-22" cy="-32" r="6"/><circle cx="62" cy="-72" r="7"/></g>`,
+ find:`<path d="M-50 10Q-34-22-14 2T24 0T54-6" stroke="#41502c" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M-50 10Q-34-22-14 2T24 0T54-6" stroke="#e8c84a" stroke-width="3" fill="none"/><ellipse cx="-53" cy="8" rx="13" ry="9" fill="#41502c"/>${eye(-57,5)}<path d="M-66 10l-12 2l-5-4m5 4l-4 5" stroke="#d93a24" stroke-width="2" fill="none"/>`},
+{n:'Fallen log',at:'under the log',x:1085,y:838,box:[-135,-74,270,82],fx:-20,fy:-18,m:'translate(26px,-34px) rotate(-13deg)',o:'100% 100%',say:'Mushrooms. Don’t eat them, and keep looking.',
+ back:`<ellipse cy="0" rx="124" ry="11" fill="#7a5226"/>`,
+ art:`<path fill="#7b4d31" d="M-108-58H112Q128-28 112 2H-108z"/><path fill="#a76f47" d="M-108-58H112Q120-46 121-38H-108z"/><path d="M-70-24H-10M10-14H80M-40-6H20M30-40H96" stroke="#54311d" stroke-width="4" stroke-linecap="round"/><path fill="#7b4d31" d="M40-54L56-86L70-82L64-52z"/><ellipse cx="-108" cy="-28" rx="20" ry="30" fill="#e2b77f"/><ellipse cx="-108" cy="-28" rx="12" ry="19" fill="none" stroke="#b58150" stroke-width="3"/><ellipse cx="-108" cy="-28" rx="5" ry="8" fill="none" stroke="#b58150" stroke-width="3"/>`,
+ find:[[-46,1],[-8,1.35],[30,.85]].map(([x,s])=>`<g transform="translate(${x} 16) scale(${s})"><path fill="#fff3d9" d="M-5 0Q-3-14-5-20H5Q3-14 6 0z"/><path fill="#c9452f" d="M-18-18Q-14-38 0-38Q14-38 18-18Q0-12-18-18z"/><circle cx="-6" cy="-26" r="3" fill="#fff3d9"/><circle cx="6" cy="-29" r="2.4" fill="#fff3d9"/></g>`).join('')},
+{n:'Rabbitbrush',at:'in the rabbitbrush',x:290,y:850,box:[-95,-120,190,125],fx:4,fy:-86,m:'translate(0,8px) scale(1.12,.8)',o:'50% 100%',say:'Rabbitbrush, as advertised. No card.',
+ art:`<path d="M-50-20L-10 6L0-40M50-24L10 6" stroke="#6c6a3a" stroke-width="7" fill="none"/><path fill="#7f8f4e" d="M-86-10Q-96-50-62-62Q-50-98-10-94Q30-108 54-74Q92-62 86-14Q60 8 0 6Q-60 10-86-10z"/><path fill="#a3ad62" d="M-82-22Q-84-50-60-56Q-46-90-10-88Q-34-60-30-20Q-60-34-82-22z"/>${Array.from({length:26},()=>{const a=R(3.3,6.1),r=R(.5,.98);return `<circle cx="${Math.cos(a)*84*r}" cy="${Math.sin(a)*90*r-4}" r="${R(6,10)}" fill="${R()>.5?'#f4c430':'#ffe06b'}"/>`}).join('')}`,
+ find:`<path fill="#a98560" d="M-14-10Q-24-52-10-52Q0-50-3-12zM6-12Q8-54 20-50Q28-44 15-8z"/><path fill="#e9b9a0" d="M-11-14Q-16-44-10-46Q-5-42-6-14zM9-14Q12-46 18-44Q22-38 13-12z"/><ellipse cy="6" rx="24" ry="22" fill="#b9946c"/><ellipse cx="-1" cy="15" rx="12" ry="9" fill="#f4e6cf"/>${eye(-11,2,3.4)}${eye(11,2,3.4)}<path fill="#c96f60" d="M-4 9h8l-4 5z"/>`},
+{n:'Hiking boots',at:'in a hiking boot',x:770,y:876,box:[-72,-84,144,88],fx:-22,fy:-68,m:'translate(4px,2px) rotate(-14deg)',o:'0% 100%',say:'One wool sock. You don’t want to know. No card.',
+ back:`<g transform="translate(26 -4)"><path fill="#6f3f22" d="M-28 0V-62H8L12-36Q44-30 44 0z"/><path fill="#33201a" d="M-30-4H46V6H-30z"/></g>`,
+ art:`<path fill="#a8622f" d="M-52 0V-66H-12L-8-38Q28-32 28 0z"/><path fill="#cf8445" d="M-52 0V-66H-40V0z"/><path fill="#33201a" d="M-55-5H30V6H-55z"/><path fill="#6f3f22" d="M-55-72H-10V-60H-55z"/><path d="M-26-50l16 4M-24-40l18 4M-18-30l20 3" stroke="#f2b23c" stroke-width="4" stroke-linecap="round"/>`,
+ find:`<path fill="#d8d2c4" d="M-16 20V-34H14V20z"/><path fill="#b9533c" d="M-16-34H14V-24H-16zM-16-16H14V-10H-16z"/><path d="M-18-42q-8-8 0-16M0-42q-8-8 0-16M16-42q-8-8 0-16" stroke="#8a9a4a" stroke-width="3" fill="none"/>`},
+{n:'Picnic basket',at:'in the picnic basket',x:1415,y:845,box:[-90,-125,180,132],fx:0,fy:-88,m:'translate(6px,-6px) rotate(64deg)',o:'100% 100%',say:'Blueberry pie. Tempting, but not a card.',
+ back:`<path fill="#c23b2c" d="M-110 8L-60-14H80L118 8Q0 22-110 8z"/><path fill="#fff3d9" d="M-72 10L-42-14H-18L-32 14zM14 15L16-14H40L58 13z"/><path fill="#b67a3a" d="M-70-66H70L58 2H-58z"/><path fill="#d99d55" d="M-70-66H-34L-30 2H-58z"/><path d="M-66-46H66M-62-26H62M-60-8H60M-26-64L-22 0M6-64V0M38-64L34 0" stroke="#855222" stroke-width="4"/>`,
+ art:`<path fill="#855222" d="M-76-66H76V-78Q0-92-76-78z"/><path fill="#d99d55" d="M-76-74Q0-90 76-74V-79Q0-95-76-79z"/><path d="M-40-82Q0-128 40-82" stroke="#855222" stroke-width="8" fill="none"/>`,
+ find:`<path fill="#3f3a86" d="M-42 0H42L32 20H-32z"/><path fill="#e9b066" d="M-46 2Q-40-22 0-24Q40-22 46 2Q0 12-46 2z"/><path d="M-26-14L-14 5M-8-20L4 6M12-20L22 4M-34-6Q0-14 34-6" stroke="#b67a3a" stroke-width="4"/>`}
+];
+const env=`<g><path fill="#8d6a3a" opacity=".35" d="M-42-24h92v62h-92z"/><rect x="-46" y="-30" width="92" height="62" rx="4" fill="#fff8e8"/><path d="M-46-28L0 8L46-28" fill="none" stroke="#d8b98a" stroke-width="4"/><path fill="#c23b2c" d="M0 18C-16 6-14-8-5-8Q0-8 0-2Q0-8 5-8C14-8 16 6 0 18z"/></g>`;
+$('spots').innerHTML=S.map((s,i)=>i).sort((a,b)=>S[a].y-S[b].y).map(i=>{const s=S[i],[x,y,w,h]=s.box;
+ // things that pop up above sit in front of the back piece and behind the lid
+ return `<g transform="translate(${s.x} ${s.y})"><g class="spot" role="button" tabindex="0" data-i="${i}" aria-label="${s.n}" style="--m:${s.m};--o:${s.o}"><ellipse cx="10" cy="3" rx="${w*.5}" ry="9" fill="#7a5226" opacity=".45"/>${s.back||''}<g transform="translate(${s.fx} ${s.fy})"><g class="find"></g></g><g class="lid">${s.art}</g><rect class="hit" x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="transparent"/></g></g>`}).join('');
+
+/* ---------- sound: everything is synthesized, no files ---------- */
+let A=null, muted=false, timers=[];
+function rig(c){ // c: AudioContext or OfflineAudioContext
+ const out=c.createGain(),comp=c.createDynamicsCompressor(),wet=c.createConvolver(),wg=c.createGain();
+ const sr=c.sampleRate,ir=c.createBuffer(2,sr*3.2|0,sr);
+ for(let k=0;k<2;k++){const d=ir.getChannelData(k);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3.5}
+ wet.buffer=ir;wg.gain.value=.5;out.gain.value=.85;wet.connect(wg).connect(out);out.connect(comp).connect(c.destination);
+ const nb=c.createBuffer(1,sr*4,sr),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ const G=(v,...to)=>{const g=c.createGain();g.gain.value=v;to.forEach(d=>g.connect(d));return g};
+ const noise=(t,len,loop)=>{const s=c.createBufferSource();s.buffer=nb;s.loop=true;s.start(t);if(!loop)s.stop(t+len);return s};
+ const filt=(type,f,q=1)=>{const b=c.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;return b};
+ // plucked string (Karplus-Strong)
+ const cache={},hz=n=>440*2**((n-69)/12);
+ const pluck=(n,t,v)=>{if(!cache[n]){const N=Math.round(sr/hz(n)),b=c.createBuffer(1,sr*3|0,sr),d=b.getChannelData(0);let p=0;
+   for(let i=0;i<N;i++){p=.55*p+.45*(Math.random()*2-1);d[i]=p}
+   for(let i=N;i<d.length;i++)d[i]=.9975*.5*(d[i-N]+d[i-N+(i>N?-1:0)]);
+   const e=sr*.5;for(let i=0;i<e;i++)d[d.length-1-i]*=i/e;
+   cache[n]=[b,hz(n)*(N+.5)/sr]}
+  const s=c.createBufferSource();[s.buffer,s.playbackRate.value]=cache[n];const g=G(v,out,G(.25,wet));s.connect(g);s.start(t)};
+ const flute=(n,t,len,v=.05)=>{const o=c.createOscillator(),o2=c.createOscillator(),g=G(0,out,G(.7,wet)),vib=c.createOscillator(),vg=G(3,o.frequency);
+  o.frequency.value=hz(n);o2.frequency.value=2*hz(n);vib.frequency.value=4.8;vib.connect(vg);o.connect(g);o2.connect(G(.18,g));
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.12);g.gain.setValueAtTime(v,t+len*.7);g.gain.linearRampToValueAtTime(0,t+len);
+  for(const x of[o,o2,vib]){x.start(t);x.stop(t+len+.05)}};
+ // eight-bar picking pattern, G major
+ const ch=[[43,55,59,62,67],[42,57,62,66,69],[40,55,59,64,67],[48,55,60,64,67],[43,55,59,62,67],[48,55,60,64,67],[50,57,62,66,69],[43,55,59,62,67]],pat=[0,2,3,1,4,2,3,1],step=.29;
+ const tune=[[0,71,3],[4,74,4],[8,69,6],[16,67,3],[20,71,4],[24,76,7],[32,74,3],[36,71,4],[40,72,3],[44,67,4],[48,69,7],[56,67,7]];
+ const loopLen=64*step;
+ const song=(t,k)=>{for(let b=0;b<8;b++)for(let i=0;i<8;i++)pluck(ch[b][pat[i]],t+(b*8+i)*step+Math.random()*.012,(i?.26:.4)*(.85+Math.random()*.2));
+  if(k%2)for(const [s,n,l] of tune)flute(n,t+s*step,l*step)};
+ const wind=t=>{const l=filt('lowpass',420),g=G(.09,out),lfo=c.createOscillator();lfo.frequency.value=.07;lfo.connect(G(.05,g.gain));lfo.start(t);noise(t,0,1).connect(l).connect(g)};
+ // bull elk: low start, climb through the overtones to a whistle, slide off, then grunts
+ const elk=(t,v=.16)=>{const g=G(0,G(.6,out),G(1,wet)),o=c.createOscillator(),h=c.createOscillator(),br=filt('bandpass',1500,5);h.type='triangle';
+  const k=[[0,260],[.35,330],[.55,640],[.95,820],[1.15,1240],[1.5,1580],[2.7,1640],[3.0,1150],[3.35,420]];
+  for(const [x,r] of[[o.frequency,1],[h.frequency,2.003],[br.frequency,1]])k.forEach(([a,f],i)=>i?x.exponentialRampToValueAtTime(f*r,t+a):x.setValueAtTime(f*r,t));
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.7,t+.15);g.gain.linearRampToValueAtTime(v,t+1.5);g.gain.setValueAtTime(v,t+2.6);g.gain.linearRampToValueAtTime(0,t+3.4);
+  const vb=c.createOscillator();vb.frequency.value=7;vb.connect(G(16,o.frequency,h.frequency));
+  o.connect(g);h.connect(G(.16,g));noise(t,3.5).connect(br).connect(G(.9,g));for(const x of[o,h,vb]){x.start(t);x.stop(t+3.5)}
+  for(let i=0;i<4;i++){const s=t+3.75+i*.34,q=c.createOscillator(),lp=filt('lowpass',650,3),e=G(0,G(.7,out),G(.6,wet));q.type='sawtooth';q.frequency.setValueAtTime(210,s);q.frequency.exponentialRampToValueAtTime(105,s+.18);
+   e.gain.setValueAtTime(0,s);e.gain.linearRampToValueAtTime(v*.9,s+.02);e.gain.exponentialRampToValueAtTime(.001,s+.22);q.connect(lp).connect(e);q.start(s);q.stop(s+.25)}};
+ // red-tailed hawk: one hoarse falling scream
+ const hawk=(t,v=.05)=>{const o=c.createOscillator(),r=c.createOscillator(),g=G(0,G(.5,out),G(.9,wet)),b=filt('bandpass',2600,1.4),n=filt('bandpass',2700,7);o.type='sawtooth';
+  for(const f of[o.frequency,n.frequency]){f.setValueAtTime(1900,t);f.exponentialRampToValueAtTime(3000,t+.14);f.exponentialRampToValueAtTime(2550,t+.8);f.exponentialRampToValueAtTime(1750,t+1.9)}
+  r.frequency.value=105;r.connect(G(130,o.frequency));g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.setValueAtTime(v,t+.8);g.gain.exponentialRampToValueAtTime(.0005,t+1.9);
+  o.connect(b).connect(g);noise(t,2).connect(n).connect(G(1.6,g));o.start(t);r.start(t);o.stop(t+2);r.stop(t+2)};
+ const chirp=t=>[[3900,0,.38],[3350,.45,.5]].forEach(([f,a,l])=>{const o=c.createOscillator(),g=G(0,out,G(.8,wet));o.frequency.value=f;const s=t+a;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.018,s+.05);g.gain.linearRampToValueAtTime(0,s+l);o.connect(g);o.start(s);o.stop(s+l)});
+ const tap=t=>{const g=G(0,out),l=filt('bandpass',700,.8);g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);noise(t,.18).connect(l).connect(g)};
+ const win=t=>[67,71,74,79,83,86].forEach((n,i)=>pluck(n,t+i*.11,.34));
+ return {out,song,loopLen,wind,elk,hawk,chirp,tap,win};
+}
+window.__rig=rig;
+function startSound(){
+ const C=window.AudioContext||window.webkitAudioContext; if(!C)return;
+ try{const c=new C();c.resume();A={c,...rig(c)};A.wind(c.currentTime);
+ let next=c.currentTime+.25,k=0;const feed=()=>{if(next<c.currentTime+2.5){A.song(next,k++);next+=A.loopLen}};feed();setInterval(feed,700);
+ const every=(fn,first,lo,hi)=>{const go=()=>{if(!document.hidden)fn();setTimeout(go,(lo+Math.random()*(hi-lo))*1000)};setTimeout(go,first*1000)};
+ every(bugle,5,34,52);every(()=>A.hawk(c.currentTime+.05),13,24,40);every(()=>A.chirp(c.currentTime+.05),3,7,15);
+ $('mute').hidden=false;
+ document.addEventListener('visibilitychange',()=>document.hidden?c.suspend():c.resume())}catch(e){A=null}
+}
+const play=(k,...a)=>{if(A)A[k](A.c.currentTime+.03,...a)};
+let headT;
+function bugle(){play('elk');$('elkhead').classList.add('call');clearTimeout(headT);headT=setTimeout(()=>$('elkhead').classList.remove('call'),4800)}
+
+/* ---------- the hunt: no spot holds the card until 5 to 8 have been searched ---------- */
+let tried,need,over;
+const say=s=>{$('say').textContent=s};
+function hide(){tried=0;over=false;need=5+Math.floor(Math.random()*4);
+ document.querySelectorAll('.spot').forEach(g=>{g.classList.remove('open');g.setAttribute('aria-label',S[g.dataset.i].n)})}
+function look(g){
+ const s=S[g.dataset.i];
+ if(g.classList.contains('open')){say(over?s.n+'.':'You already looked there.');return}
+ if(over)return;
+ tried++;const hit=tried>=need;
+ g.querySelector('.find').innerHTML=hit?env:s.find;g.classList.add('open');g.setAttribute('aria-label',s.n+', searched');play('tap');
+ if(!hit){say(s.say);return}
+ over=true;say('There it is!');play('win');
+ setTimeout(()=>{$('where').textContent=s.at;$('n').textContent=tried;$('found').hidden=false;$('hb').focus();say('');leaves();setTimeout(bugle,900)},calm?500:1500);
+}
+function leaves(){if(calm)return;for(let i=0;i<34;i++){const l=document.createElement('div');l.className='leaf';l.style.cssText=`left:${Math.random()*100}vw;--dx:${Math.random()*200-100}px;--r:${Math.random()*900-450}deg;animation-duration:${4+Math.random()*4}s;animation-delay:${Math.random()*2.5}s`;
+ l.innerHTML=`<svg viewBox="-12 -12 24 24"><path fill="${['#f7c531','#eda522','#ffdc62'][i%3]}" d="M0-11Q12-6 9 3Q6 8 0 8Q-6 8-9 3Q-12-6 0-11z"/><path d="M0-6V12" stroke="#a8701c" stroke-width="1.5"/></svg>`;l.onanimationend=()=>l.remove();document.body.append(l)}}
+const act=e=>{const g=e.target.closest('.spot,.wild');if(!g)return;
+ if(g.id==='elk'){bugle();say('The elk has nothing to add. Well, one thing.')}
+ else if(g.id==='hawk'){play('hawk');say('She can see it from up there. She isn’t telling.')}
+ else look(g)};
+$('scene').addEventListener('click',act);
+$('scene').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
+$('go').onclick=()=>{$('intro').hidden=true;$('pan').inert=false;startSound();const p=$('pan');say(p.scrollWidth>p.clientWidth+40?'Swipe sideways to see the whole meadow.':'Pick a place to start.')};
+$('stay').onclick=()=>{$('found').hidden=true};
+$('again').onclick=()=>{$('found').hidden=true;hide();say('Hidden again, somewhere new.')};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('found').hidden=true});
+$('mute').onclick=()=>{muted=!muted;A.out.gain.setTargetAtTime(muted?0:.85,A.c.currentTime,.05);$('mute').textContent=muted?'Sound on':'Sound off'};
+hide();$('pan').inert=true;
+const center=()=>{const p=$('pan');p.scrollLeft=(p.scrollWidth-p.clientWidth)/2};center();addEventListener('load',center);
+
+/* ---------- birds ride the thermals ---------- */
+const hk=$('hawk'),ea=$('eagle');
+const fly=ms=>{const t=ms/1000,a=t*.22+2.2,b=-t*.15+.6;
+ hk.setAttribute('transform',`translate(${620+Math.cos(a)*360} ${222+Math.sin(a)*52}) rotate(${Math.cos(a)*-14}) scale(${.78+Math.sin(a)*.14})`);
+ ea.setAttribute('transform',`translate(${1130+Math.cos(b)*300} ${190+Math.sin(b)*36}) rotate(${Math.cos(b)*12}) scale(${.42+Math.sin(b)*.08})`);
+ if(!calm)requestAnimationFrame(fly)};
+fly(0);
+}
+</script>
+</body>
+</html>
